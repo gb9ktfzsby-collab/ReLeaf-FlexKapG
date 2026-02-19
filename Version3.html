@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReLeaf – Ruhe. Reinheit. ReLeaf.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f8f3;
+      --surface: #ffffff;
+      --surface-soft: #ecf5ee;
+      --text: #1a1f1b;
+      --muted: #5f6b62;
+      --primary: #2f5d3a;
+      --primary-strong: #1f4228;
+      --accent: #9ed4aa;
+      --danger: #c93b3b;
+      --shadow: 0 16px 40px rgba(30, 56, 37, 0.12);
+      --shadow-hover: 0 18px 44px rgba(30, 56, 37, 0.2);
+      --radius: 20px;
+      --maxw: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, #e8f5eb 0, transparent 40%), var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      position: relative;
+    }
+
+    body.page-loaded {
+      opacity: 1;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--maxw));
+      margin-inline: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Decorative background shapes for visual depth */
+    .bg-shape {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(54px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.35;
+    }
+
+    .bg-shape.one {
+      background: rgba(158, 212, 170, 0.7);
+      top: -110px;
+      right: -90px;
+      animation: floatShape 15s ease-in-out infinite;
+    }
+
+    .bg-shape.two {
+      background: rgba(47, 93, 58, 0.23);
+      bottom: 10%;
+      left: -110px;
+      animation: floatShape 18s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-26px) translateX(18px); }
+    }
+
+    /* Top progress indicator */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      background: rgba(47, 93, 58, 0.08);
+      z-index: 1300;
+    }
+
+    .scroll-progress__bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.1s linear;
+    }
+
+    header {
+      position: fixed;
+      inset: 4px 0 auto;
+      z-index: 1200;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(47, 93, 58, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.95rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      transition: all 0.25s ease;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 0.34rem;
+      height: 2px;
+      border-radius: 99px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--primary-strong);
+      background: rgba(47, 93, 58, 0.1);
+    }
+
+
+    .nav-login {
+      margin-left: 0.2rem;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(47, 93, 58, 0.22);
+    }
+
+    .nav-login:hover,
+    .nav-login.active {
+      color: #fff;
+      background: var(--primary-strong);
+    }
+
+    .nav-login::after {
+      background: linear-gradient(90deg, rgba(255,255,255,0.65), rgba(255,255,255,0.95));
+    }
+
+
+    .nav-register {
+      background: var(--surface-soft);
+      color: var(--primary-strong);
+      border: 1px solid rgba(47, 93, 58, 0.24);
+      box-shadow: none;
+    }
+
+    .nav-register:hover,
+    .nav-register.active {
+      background: #fff;
+      color: var(--primary-strong);
+    }
+
+    section {
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    /* Accent dividers between sections */
+    section + section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(380px, 50vw);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(47, 93, 58, 0.32), transparent);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding-top: 8rem;
+      overflow: hidden;
+      background: linear-gradient(120deg, rgba(230, 241, 233, 0.9), rgba(255, 255, 255, 0.8), rgba(234, 247, 237, 0.8));
+      background-size: 180% 180%;
+      animation: gradientMove 17s ease-in-out infinite;
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2.5rem;
+      will-change: transform;
+    }
+
+    .hero-copy > * {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeUp 0.72s ease forwards;
+    }
+
+    .hero-copy > *:nth-child(1) { animation-delay: 0.12s; }
+    .hero-copy > *:nth-child(2) { animation-delay: 0.23s; }
+    .hero-copy > *:nth-child(3) { animation-delay: 0.34s; }
+    .hero-copy > *:nth-child(4) { animation-delay: 0.45s; }
+    .hero-copy > *:nth-child(5) { animation-delay: 0.58s; }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-soft);
+      color: var(--primary-strong);
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.05;
+      color: var(--primary);
+      margin-bottom: 1.1rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 1.08rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      outline: none;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: -120%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 45%);
+      transform: scale(0);
+      transition: transform 0.35s ease;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      transform: scale(1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(47, 93, 58, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 5px rgba(47, 93, 58, 0.14), 0 14px 32px rgba(31, 66, 40, 0.32);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary-strong);
+      border: 1px solid rgba(47, 93, 58, 0.35);
+    }
+
+    .btn-ghost:hover {
+      box-shadow: 0 0 0 5px rgba(47, 93, 58, 0.09);
+    }
+
+    /* Ripple effect element inserted via JS */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 600ms linear;
+      background: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .hero-card-wrap {
+      position: relative;
+    }
+
+    .hero-card-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 8% -6% -10% 4%;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.45), rgba(158, 212, 170, 0.34));
+      border-radius: calc(var(--radius) + 28px);
+      filter: blur(24px);
+      z-index: -1;
+      animation: pulseGlass 6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlass {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { transform: translateY(-5px) scale(1.02); opacity: 1; }
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(233, 244, 236, 0.76));
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card h3 {
+      color: var(--primary-strong);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      max-width: 70ch;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 1.2rem;
+      border: 1px solid rgba(47, 93, 58, 0.12);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--primary-strong);
+    }
+
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.32));
+      backdrop-filter: blur(11px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .section-soft {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.75));
+    }
+
+    .feature-controls {
+      display: inline-flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      background: rgba(47, 93, 58, 0.08);
+      border-radius: 999px;
+      padding: 0.3rem;
+    }
+
+    .toggle-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font: inherit;
+      background: transparent;
+      color: var(--primary-strong);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .toggle-btn.active {
+      background: #fff;
+      box-shadow: 0 8px 16px rgba(47, 93, 58, 0.16);
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .comparison ul {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .comparison li {
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .comparison li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .air-indicator {
+      margin-top: 1.2rem;
+      display: inline-grid;
+      gap: 0.65rem;
+      min-width: 260px;
+      max-width: 320px;
+    }
+
+    .air-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.94rem;
+    }
+
+    .air-quality-value {
+      font-size: 1.8rem;
+      color: var(--primary);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .air-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(47, 93, 58, 0.12);
+      overflow: hidden;
+    }
+
+    .air-bar span {
+      display: block;
+      width: 45%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4ca86b, #9ed4aa);
+      transition: width 0.9s ease, background 0.9s ease;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .timeline li {
+      list-style: none;
+      background: var(--surface);
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+
+    .testimonial {
+      font-style: italic;
+      color: #2e3b32;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 1px solid rgba(47, 93, 58, 0.12);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .field small {
+      color: var(--danger);
+      min-height: 1em;
+      font-size: 0.8rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(47, 93, 58, 0.25);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font: inherit;
+      background: #fff;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    input.valid,
+    textarea.valid {
+      border-color: #3d9d58;
+      box-shadow: 0 0 0 3px rgba(61, 157, 88, 0.14);
+    }
+
+    input.invalid,
+    textarea.invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(201, 59, 59, 0.16);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-state {
+      min-height: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .submit-success {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      animation: popIn 0.45s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .to-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1100;
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    footer {
+      padding: 2rem 0;
+      text-align: center;
+      color: #e8f5eb;
+      background: var(--primary-strong);
+      margin-top: 2.5rem;
+    }
+
+    /* Accessibility: strong keyboard focus */
+    :focus-visible {
+      outline: 3px solid rgba(47, 93, 58, 0.45);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-box,
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal,
+      .hero-copy > * {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="bg-shape one" aria-hidden="true"></div>
+  <div class="bg-shape two" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollBar"></div></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="logo" href="#top" aria-label="Zum Seitenanfang springen">ReLeaf</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#produkt">Produkt</a>
+        <a href="#nachhaltigkeit">Nachhaltigkeit</a>
+        <a href="#modell">Geschäftsmodell</a>
+        <a href="#team">Team</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="anmelden.html" class="nav-login">Anmelden</a>
+        <a href="anmelden.html?tab=register" class="nav-login nav-register">Registrieren</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid reveal" style="--reveal-delay: .05s;">
+        <div class="hero-copy">
+          <span class="badge">🌿 Smart Living · Made for Healthy Spaces</span>
+          <h1 id="hero-title">Ruhe. Reinheit. ReLeaf.</h1>
+          <p class="lead">Die erste energieautarke Smart-Pflanze für gesundes Raumklima: Luftreinigung, Luftbefeuchtung und Monitoring in einem eleganten, kabellosen Objekt.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#produkt">Zum Produkt</a>
+            <a class="btn btn-ghost" href="#kontakt">Vorbestellung anfragen</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong data-counter="100" data-suffix="%">0</strong><span>kabellos durch PV + Batterie.</span></div>
+            <div class="stat"><strong data-counter="3" data-suffix="-in-1">0</strong><span>Reinigung, Befeuchtung & Sensorik.</span></div>
+            <div class="stat"><strong data-counter="24" data-suffix="h">0</strong><span>durchgehende Luftüberwachung.</span></div>
+          </div>
+        </div>
+        <div class="hero-card-wrap">
+          <aside class="hero-card" aria-live="polite">
+            <h3>Warum ReLeaf?</h3>
+            <p>Viele Luftreiniger wirken technisch und störend. ReLeaf fügt sich wie ein Designobjekt in Wohn- und Arbeitsräume ein und verbessert zugleich messbar das Raumklima.</p>
+            <p><strong>Ideal für:</strong> Home Office, Schlafzimmer, Meetingräume und Hotels.</p>
+
+            <div class="air-indicator glass-panel" aria-label="Live Luftqualitätsanzeige">
+              <div class="air-header">
+                <span>Live Air Quality</span>
+                <strong class="air-quality-value" id="airValue">72</strong>
+              </div>
+              <div class="air-bar"><span id="airBar"></span></div>
+              <small id="airLabel">Status: Gut</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="produkt" class="reveal" style="--reveal-delay: .08s;">
+      <div class="container">
+        <h2>Die Pflanze, die mehr kann.</h2>
+        <p class="subtitle">Unsichtbare Technologie trifft naturrealistisches Design. Jedes Modul wurde auf Alltagstauglichkeit, Wartungsfreundlichkeit und Nachhaltigkeit optimiert.</p>
+
+        <div class="feature-controls" role="tablist" aria-label="Feature Vergleich">
+          <button class="toggle-btn active" type="button" id="standardBtn" role="tab" aria-selected="true" aria-controls="standardPanel">Standard</button>
+          <button class="toggle-btn" type="button" id="proBtn" role="tab" aria-selected="false" aria-controls="proPanel">Pro</button>
+        </div>
+
+        <div class="comparison" aria-live="polite">
+          <article class="card" id="standardPanel" role="tabpanel" aria-labelledby="standardBtn">
+            <h3>ReLeaf Standard</h3>
+            <ul>
+              <li>Mehrstufiger Filter (Aktivkohle + Feinstaub)</li>
+              <li>Basis-Sensorik (Temp, Luftfeuchte, Luftqualität)</li>
+              <li>Autarker Betrieb mit PV + Akku</li>
+            </ul>
+          </article>
+          <article class="card" id="proPanel" role="tabpanel" aria-labelledby="proBtn" hidden>
+            <h3>ReLeaf Pro</h3>
+            <ul>
+              <li>Erweiterte Smart-Sensorik + App-Analysen</li>
+              <li>Adaptive Luftreinigung mit Auto-Modus</li>
+              <li>Priorisierter Wartungs- und Filterservice</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid" style="margin-top:1rem;">
+          <article class="card"><h3>Luftreinigung</h3><p>Mehrstufiges Filtersystem mit Aktivkohle- und Feinstaubfilter gegen Gerüche, Staub und Schadstoffe.</p></article>
+          <article class="card"><h3>Sensorik</h3><p>Live-Messung von Temperatur, Luftfeuchtigkeit und Luftqualität für datenbasierte Wohlfühlzonen.</p></article>
+          <article class="card"><h3>Energieautark</h3><p>Photovoltaik und integrierte Batterie sorgen für Betrieb ohne Steckdose.</p></article>
+          <article class="card"><h3>Modular</h3><p>Wechselbare Filter, Pflanzenköpfe und optionale Duftmodule mit ätherischen Ölen.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nachhaltigkeit" class="section-soft reveal" style="--reveal-delay: .12s;">
+      <div class="container glass-panel">
+        <h2>Technologie im Einklang mit der Natur.</h2>
+        <p class="subtitle">ReLeaf nutzt recycelte Materialien, reduziert CO₂ durch effizienten Betrieb und verlängert die Lebensdauer durch modulare Bauweise.</p>
+        <ul class="timeline">
+          <li><strong>Vision:</strong> Innenräume gesünder machen – ohne sichtbare Technik.</li>
+          <li><strong>Mission:</strong> Gesunde Luft und nachhaltige Technologie in einem natürlichen Design vereinen.</li>
+          <li><strong>Impact-Ziel 2027:</strong> 10.000 installierte Einheiten in Arbeits- und Wohnräumen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="modell" class="reveal" style="--reveal-delay: .16s;">
+      <div class="container">
+        <h2>Premium-Produkt mit klarem Ertragsmodell.</h2>
+        <div class="grid">
+          <article class="card"><h3>Basiseinheit</h3><p>Preisbereich ab ca. 300 € pro Gerät, inklusive Kernfunktionen für Luftqualität und Monitoring.</p></article>
+          <article class="card"><h3>Zubehör & Upgrades</h3><p>Filterpakete, Design-Pflanzenköpfe und Duftmodule als wiederkehrender Zusatzumsatz.</p></article>
+          <article class="card"><h3>Service-Abo</h3><p>Mit Abo werden Mängel und Verschleißteile unkompliziert und kosteneffizient betreut.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="section-soft reveal" style="--reveal-delay: .20s;">
+      <div class="container">
+        <h2>Gründerteam</h2>
+        <p class="subtitle">Ein interdisziplinäres Team aus Business, Nachhaltigkeit, Technik, Vertrieb und Finance treibt ReLeaf voran.</p>
+        <div class="grid">
+          <article class="card"><h3>Ksenija Rankovic</h3><p>Geschäftsleitung</p></article>
+          <article class="card"><h3>Theresa-Maria Anfang</h3><p>Nachhaltigkeit & Design</p></article>
+          <article class="card"><h3>Valentin Juvan</h3><p>Marketing & Vertrieb</p></article>
+          <article class="card"><h3>Nicolai Feichter</h3><p>Technologie</p></article>
+          <article class="card"><h3>Bruno Turic</h3><p>Finanzen</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" style="--reveal-delay: .24s;">
+      <div class="container">
+        <h2>Stimmen aus dem Umfeld</h2>
+        <div class="grid">
+          <article class="card testimonial">„ReLeaf verbindet endlich Luftqualität mit echtem Interior-Design.“ — Pilotkunde, Co-Working Space</article>
+          <article class="card testimonial">„Ein Produkt, das Nachhaltigkeit sichtbar macht, ohne technisch zu wirken.“ — Designberaterin</article>
+          <article class="card testimonial">„Die modulare Bauweise ist ein starkes Argument für langfristige Nutzung.“ — Early Investor</article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="reveal" style="--reveal-delay: .28s;">
+      <div class="container">
+        <h2>Werde Teil der ReLeaf-Bewegung.</h2>
+        <p class="subtitle">Kontakt für Kooperationen, Investoren, Pilotflächen oder Vorbestellungen.</p>
+        <div class="contact-box">
+          <div>
+            <h3>Kontakt aufnehmen</h3>
+            <p>Wir melden uns innerhalb von 48 Stunden mit den nächsten Schritten.</p>
+            <p><strong>E-Mail:</strong> hello@releaf.eu<br /><strong>Telefon:</strong> +49 123 456789</p>
+          </div>
+
+          <form id="contactForm" novalidate aria-label="Kontaktformular">
+            <div class="field">
+              <input type="text" name="name" placeholder="Name" aria-label="Name" required minlength="2" />
+              <small aria-live="polite"></small>
+            </div>
+            <div class="field">
+              <input type="email" name="email" placeholder="E-Mail" aria-label="E-Mail" required />
+              <small aria-live="polite"></small>
+            </div>
+            <div class="field">
+              <textarea name="message" placeholder="Worum geht es?" aria-label="Nachricht" required minlength="10"></textarea>
+              <small aria-live="polite"></small>
+            </div>
+            <button class="btn btn-primary" id="submitBtn" type="submit">Nachricht senden</button>
+            <div class="submit-state" id="submitState" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="to-top" id="toTopBtn" aria-label="Nach oben scrollen">↑</button>
+
+  <footer>
+    <div class="container">© <span id="year"></span> ReLeaf – Mehr Nutzen als jede Pflanze.</div>
+  </footer>
+
+  <script>
+    // -------- Core selectors --------
+    const navLinks = document.querySelectorAll('nav a');
+    const sectionLinks = document.querySelectorAll('main section[id]');
+    const revealEls = document.querySelectorAll('.reveal');
+    const scrollBar = document.getElementById('scrollBar');
+    const toTopBtn = document.getElementById('toTopBtn');
+    const heroGrid = document.querySelector('.hero-grid');
+
+    // -------- Page load transition --------
+    window.addEventListener('load', () => {
+      document.body.classList.add('page-loaded');
+    });
+
+    // -------- Reveal on scroll with stagger --------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+
+    // -------- Active nav highlighting --------
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          navLinks.forEach((link) => {
+            const active = link.getAttribute('href') === `#${entry.target.id}`;
+            link.classList.toggle('active', active);
+            link.setAttribute('aria-current', active ? 'page' : 'false');
+          });
+        }
+      });
+    }, { threshold: 0.45 });
+    sectionLinks.forEach((section) => sectionObserver.observe(section));
+
+    // -------- Scroll progress, to-top button & hero parallax --------
+    const updateScrollUi = () => {
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (scrollTop / maxScroll) * 100 : 0;
+      scrollBar.style.width = `${progress}%`;
+
+      const shouldShowTop = progress > 40;
+      toTopBtn.classList.toggle('visible', shouldShowTop);
+
+      // subtle hero parallax
+      if (heroGrid && scrollTop < window.innerHeight) {
+        heroGrid.style.transform = `translateY(${scrollTop * 0.08}px)`;
+      }
+    };
+
+    window.addEventListener('scroll', updateScrollUi, { passive: true });
+    updateScrollUi();
+
+    toTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // -------- Button ripple micro-interaction --------
+    document.querySelectorAll('.btn, .toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', (event) => {
+        const circle = document.createElement('span');
+        const diameter = Math.max(btn.clientWidth, btn.clientHeight);
+        const radius = diameter / 2;
+        const rect = btn.getBoundingClientRect();
+
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${event.clientX - rect.left - radius}px`;
+        circle.style.top = `${event.clientY - rect.top - radius}px`;
+        circle.classList.add('ripple');
+
+        const existingRipple = btn.querySelector('.ripple');
+        if (existingRipple) existingRipple.remove();
+
+        btn.appendChild(circle);
+      });
+    });
+
+    // -------- Product feature toggle --------
+    const standardBtn = document.getElementById('standardBtn');
+    const proBtn = document.getElementById('proBtn');
+    const standardPanel = document.getElementById('standardPanel');
+    const proPanel = document.getElementById('proPanel');
+
+    function setFeatureMode(mode) {
+      const isStandard = mode === 'standard';
+      standardBtn.classList.toggle('active', isStandard);
+      proBtn.classList.toggle('active', !isStandard);
+      standardBtn.setAttribute('aria-selected', String(isStandard));
+      proBtn.setAttribute('aria-selected', String(!isStandard));
+      standardPanel.hidden = !isStandard;
+      proPanel.hidden = isStandard;
+    }
+
+    standardBtn.addEventListener('click', () => setFeatureMode('standard'));
+    proBtn.addEventListener('click', () => setFeatureMode('pro'));
+
+    // -------- Animated counters --------
+    const counters = document.querySelectorAll('[data-counter]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.dataset.counter || 0);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1400;
+        const start = performance.now();
+
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+
+        requestAnimationFrame(tick);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach((counter) => counterObserver.observe(counter));
+
+    // -------- Live air-quality indicator --------
+    const airValue = document.getElementById('airValue');
+    const airBar = document.getElementById('airBar');
+    const airLabel = document.getElementById('airLabel');
+    let currentAir = 72;
+
+    function updateAirIndicator() {
+      currentAir += Math.floor(Math.random() * 11) - 5;
+      currentAir = Math.max(35, Math.min(95, currentAir));
+      airValue.textContent = String(currentAir);
+      airBar.style.width = `${currentAir}%`;
+
+      if (currentAir > 75) {
+        airLabel.textContent = 'Status: Sehr gut';
+        airBar.style.background = 'linear-gradient(90deg, #4ca86b, #9ed4aa)';
+      } else if (currentAir > 55) {
+        airLabel.textContent = 'Status: Gut';
+        airBar.style.background = 'linear-gradient(90deg, #77b66a, #c6dda0)';
+      } else {
+        airLabel.textContent = 'Status: Verbessert sich';
+        airBar.style.background = 'linear-gradient(90deg, #b8a14f, #ddc178)';
+      }
+    }
+
+    setInterval(updateAirIndicator, 2200);
+
+    // -------- Contact form validation + submit state --------
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitState = document.getElementById('submitState');
+
+    const validators = {
+      name: (value) => value.trim().length >= 2 || 'Bitte mindestens 2 Zeichen eingeben.',
+      email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) || 'Bitte eine gültige E-Mail eingeben.',
+      message: (value) => value.trim().length >= 10 || 'Bitte mindestens 10 Zeichen eingeben.'
+    };
+
+    function validateField(field) {
+      const value = field.value;
+      const check = validators[field.name]?.(value);
+      const isValid = check === true;
+      const hint = field.parentElement.querySelector('small');
+
+      field.classList.toggle('valid', isValid);
+      field.classList.toggle('invalid', !isValid);
+      field.setAttribute('aria-invalid', String(!isValid));
+      hint.textContent = isValid ? '' : check;
+      return isValid;
+    }
+
+    form.querySelectorAll('input, textarea').forEach((field) => {
+      field.addEventListener('input', () => validateField(field));
+      field.addEventListener('blur', () => validateField(field));
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const fields = [...form.querySelectorAll('input, textarea')];
+      const allValid = fields.every(validateField);
+
+      if (!allValid) {
+        submitState.textContent = 'Bitte korrigiere die markierten Felder.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet...';
+      submitState.textContent = 'Nachricht wird verarbeitet...';
+
+      await new Promise((resolve) => setTimeout(resolve, 1100));
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Nachricht senden';
+      submitState.innerHTML = '<span class="submit-success">✅ Erfolgreich gesendet!</span>';
+      form.reset();
+      fields.forEach((field) => {
+        field.classList.remove('valid', 'invalid');
+        field.removeAttribute('aria-invalid');
+        const hint = field.parentElement.querySelector('small');
+        hint.textContent = '';
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

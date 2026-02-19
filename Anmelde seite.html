@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReLeaf – Anmelden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f8f3;
+      --surface: #ffffff;
+      --surface-soft: #ecf5ee;
+      --text: #1a1f1b;
+      --muted: #5f6b62;
+      --primary: #2f5d3a;
+      --primary-strong: #1f4228;
+      --accent: #9ed4aa;
+      --danger: #c93b3b;
+      --shadow: 0 16px 40px rgba(30, 56, 37, 0.12);
+      --radius: 20px;
+      --maxw: 1200px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top right, #e8f5eb 0, transparent 40%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container { width: min(100% - 2rem, var(--maxw)); margin-inline: auto; }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      background: rgba(255,255,255,.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(47, 93, 58, 0.12);
+      width: 100%;
+      z-index: 10;
+    }
+    .nav-wrap { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; }
+    .logo { text-decoration:none; color:var(--primary); font-weight:800; font-size:1.2rem; }
+    nav { display:flex; gap:.5rem; flex-wrap:wrap; }
+    nav a {
+      text-decoration:none; color:var(--text); padding:.45rem .7rem; border-radius:999px; font-weight:500;
+      background: rgba(47,93,58,.08);
+    }
+    .nav-login { background: var(--primary); color:#fff; }
+    .nav-register { background: var(--surface-soft); color: var(--primary-strong); border:1px solid rgba(47,93,58,.24);}
+
+    main { min-height:100vh; display:grid; place-items:center; padding:7rem 0 2rem; }
+    .auth-layout {
+      width: min(940px, 100%);
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(47, 93, 58, 0.12);
+    }
+    .intro {
+      background: linear-gradient(150deg, rgba(255,255,255,.9), rgba(233,244,236,.8));
+    }
+    h1 { color: var(--primary); margin-bottom:.8rem; font-size: clamp(1.6rem, 3vw, 2.6rem); }
+    p { color:var(--muted); margin-bottom:.9rem; }
+
+    .tabbar {
+      display:flex;
+      background: rgba(47,93,58,.08);
+      border-radius: 999px;
+      padding: .3rem;
+      margin-bottom: .9rem;
+    }
+    .tabbar button {
+      flex:1;
+      border:0;
+      background:transparent;
+      padding:.55rem;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:600;
+      color:var(--primary-strong);
+    }
+    .tabbar button.active { background:#fff; box-shadow: 0 8px 16px rgba(47,93,58,.16); }
+
+    form { display:grid; gap:.7rem; }
+    input {
+      border:1px solid rgba(47,93,58,.25);
+      border-radius:10px;
+      padding:.75rem;
+      font: inherit;
+    }
+    .btn {
+      border:0;
+      background:var(--primary);
+      color:#fff;
+      border-radius:999px;
+      padding:.8rem 1rem;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .helper { font-size:.88rem; color: var(--muted); }
+
+    .hidden { display:none; }
+
+    @media (max-width: 860px) {
+      .auth-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html#top" aria-label="Zur Startseite">ReLeaf</a>
+      <nav aria-label="Hauptnavigation">
+        <a href="index.html#produkt">Produkt</a>
+        <a href="index.html#nachhaltigkeit">Nachhaltigkeit</a>
+        <a href="index.html#modell">Geschäftsmodell</a>
+        <a href="index.html#team">Team</a>
+        <a href="index.html#kontakt">Kontakt</a>
+        <a href="anmelden.html" class="nav-login" aria-current="page">Anmelden</a>
+        <a href="anmelden.html?tab=register" class="nav-login nav-register">Registrieren</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container auth-layout">
+      <article class="card intro">
+        <h1>Willkommen bei ReLeaf</h1>
+        <p>Melde dich an, um Vorbestellungen zu verwalten, Produktupdates zu erhalten und exklusive Informationen zur nächsten Gerätegeneration zu bekommen.</p>
+        <p>Neu hier? Nutze direkt die Registrieren-Option und erstelle dein Konto in wenigen Sekunden.</p>
+      </article>
+
+      <article class="card">
+        <div class="tabbar" role="tablist" aria-label="Anmeldung oder Registrierung">
+          <button id="loginTab" class="active" role="tab" aria-selected="true" aria-controls="loginPanel" type="button">Anmelden</button>
+          <button id="registerTab" role="tab" aria-selected="false" aria-controls="registerPanel" type="button">Registrieren</button>
+        </div>
+
+        <div id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+          <form>
+            <input type="email" placeholder="E-Mail" required />
+            <input type="password" placeholder="Passwort" required />
+            <button class="btn" type="button">Anmelden</button>
+            <p class="helper">Passwort vergessen? <a href="#">Jetzt zurücksetzen</a></p>
+          </form>
+        </div>
+
+        <div id="registerPanel" role="tabpanel" aria-labelledby="registerTab" class="hidden">
+          <form>
+            <input type="text" placeholder="Vollständiger Name" required />
+            <input type="email" placeholder="E-Mail" required />
+            <input type="password" placeholder="Passwort" required />
+            <input type="password" placeholder="Passwort wiederholen" required />
+            <button class="btn" type="button">Konto erstellen</button>
+            <p class="helper">Mit der Registrierung stimmst du unseren Nutzungsbedingungen zu.</p>
+          </form>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const loginTab = document.getElementById('loginTab');
+    const registerTab = document.getElementById('registerTab');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+
+    function setTab(mode) {
+      const login = mode === 'login';
+      loginTab.classList.toggle('active', login);
+      registerTab.classList.toggle('active', !login);
+      loginTab.setAttribute('aria-selected', String(login));
+      registerTab.setAttribute('aria-selected', String(!login));
+      loginPanel.classList.toggle('hidden', !login);
+      registerPanel.classList.toggle('hidden', login);
+
+      const url = new URL(window.location.href);
+      if (login) {
+        url.searchParams.delete('tab');
+      } else {
+        url.searchParams.set('tab', 'register');
+      }
+      window.history.replaceState({}, '', `${url.pathname}${url.search}`);
+    }
+
+    loginTab.addEventListener('click', () => setTab('login'));
+    registerTab.addEventListener('click', () => setTab('register'));
+
+    const tabFromUrl = new URLSearchParams(window.location.search).get('tab');
+    if (tabFromUrl === 'register') {
+      setTab('register');
+    }
+  </script>
+</body>
+</html>
